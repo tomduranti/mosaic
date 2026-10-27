@@ -69,7 +69,7 @@ export default function Details() {
             </div>
             <BookmarkItem id={id} type={type} />
           </div>
-          <p className={`${styles.media__overview}  text_preset_3--light  text_white`}>{mediaParagraph}</p>
+          <p className={`${styles.media__overview}  text_preset_3--light  text_white`} data-testid='details paragraph'>{mediaParagraph}</p>
         </div>
       </section>
     </>

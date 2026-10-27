@@ -10,9 +10,6 @@ export default function StandardCardGrid({ array, jump, pageName }) {
         <li
         className={styles.standard_card_grid}
         id={idSkipToSection}
-        role='region'
-        aria-roledescription={pageName}
-        aria-label={`${pageName} section`}
         key={item.id}
         >
             <StandardCard

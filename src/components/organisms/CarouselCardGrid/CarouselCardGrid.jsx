@@ -46,7 +46,7 @@ export default function CarouselCardGrid({ array, jump }) {
     ));
 
     return (
-        <div className={styles.carousel}>
+        <div className={styles.carousel} data-testid='carousel'>
             <div className={styles.carousel__viewport} ref={emblaRef}>
                 <ul className={styles.carousel__container} role='region' aria-roledescription='carousel' aria-label='Carousel of trending items' id={idJumpBackToSection}>
                     {/* This link is just for screen readers */}

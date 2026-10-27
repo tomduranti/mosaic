@@ -24,7 +24,7 @@ export default function HomePopular() {
     return (
         <>
             <CarouselCardGrid array={carousel.data} jump={['recommended', 'trending']} />
-            <CardGridLayout pageName={'Recommended for you'} array={shuffled} />
+            <CardGridLayout pageName={'Recommended for you'} array={shuffled} testId='trending items' />
         </>
     );
 }

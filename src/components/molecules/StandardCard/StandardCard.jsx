@@ -23,6 +23,7 @@ export default function StandardCard({ id, title, posterPath, releaseDate, avgRa
     <article>
       <div className={styles.card}>
         <Link
+          data-testid='card link'
           className={styles.card__link}
           to={`/${type}/${id}`}
           style={{ backgroundImage: `url(${poster ?? noImageAvailable})` }}
@@ -35,7 +36,7 @@ export default function StandardCard({ id, title, posterPath, releaseDate, avgRa
 
       <div className={`${styles.card__info} ${stylesStandardCard.text_outside}`}>
         <MediaCardInfo releaseDate={releaseDate} isMovie={isMovie} avgRating={avgRating} />
-        <h3 className='text_preset_3 text_white text_capitalize' aria-hidden='true'>{title}</h3>
+        <h3 className='text_preset_3 text_white text_capitalize' aria-hidden='true' data-testid='card title'>{title}</h3>
       </div>
     </article>
   );
