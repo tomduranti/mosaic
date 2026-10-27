@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test';
-import { navbar, searchbar, getGridAndCard } from '../shared/shared.js';
+import { navbar, searchbar, getGridAndCard, mockApi } from '../shared/shared.js';
 
 test.describe('Home page', () => {
 
     test.beforeEach(async ({ page }) => {
+        await mockApi(page);
         await page.goto('/');
     });
 

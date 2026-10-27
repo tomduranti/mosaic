@@ -1,10 +1,14 @@
 import { test, expect } from '@playwright/test';
+import { mockApi } from '../shared/shared.js';
 
 test.describe('Search results', () => {
 
-    test('should complete a movie search', async ({ page }) => {
+    test.beforeEach(async ({ page }) => {
+        await mockApi(page);
         await page.goto('http://localhost:5173/mosaic/movie');
+    });
 
+    test('should complete a movie search', async ({ page }) => {
         const searchBar = page.getByRole('textbox', { name: 'input your search for a movie' });
         await searchBar.pressSequentially('Harry Potter');
         await searchBar.press('Enter');

@@ -31,6 +31,6 @@ export default defineConfig({
   },
   test: {
     setupFiles: ['vitest-localstorage-mock'],
-    exclude: ['tests/integration/**'],
+    exclude: ['tests/integration/**', 'tests/e2e/**'],
   },
 })
