@@ -8,11 +8,19 @@ import Loading from '@atoms/Loading/Loading.jsx';
 import { getDataFromApi } from '@utils/index.js';
 
 export default function ChildPageSearch({ queryKey, apiSearch }) {
-    const [searchParams] = useSearchParams();
-    const query = searchParams.get('q');
-    const { data, isPending } = useQuery({ queryKey: [queryKey, query], queryFn: () => getDataFromApi(apiSearch, query) });
+  const [searchParams] = useSearchParams();
+  const query = searchParams.get('q');
+  const { data, isPending } = useQuery({
+    queryKey: [queryKey, query],
+    queryFn: () => getDataFromApi(apiSearch, query),
+  });
 
-    if (isPending) return <Loading />;
+  if (isPending) return <Loading />;
 
-    return <CardGridLayout pageName={`Found ${data.length} ${data.length === 1 ? 'result' : 'results'} for '${query.trim()}'`} array={data} />;
-};
+  return (
+    <CardGridLayout
+      pageName={`Found ${data.length} ${data.length === 1 ? 'result' : 'results'} for '${query.trim()}'`}
+      array={data}
+    />
+  );
+}

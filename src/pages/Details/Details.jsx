@@ -13,8 +13,12 @@ import '@base/_base.scss';
 import '@abstract/_utils.scss';
 
 //functions
-import { formatYear, formatRuntime, randomiseIndex, getDataFromApi } from '@utils/index.js';
-
+import {
+  formatYear,
+  formatRuntime,
+  randomiseIndex,
+  getDataFromApi,
+} from '@utils/index.js';
 
 export default function Details() {
   const { id, type } = useParams();
@@ -43,33 +47,56 @@ export default function Details() {
   const mediaDetails = details.data;
   const mediaTitle = mediaDetails.title || mediaDetails.name;
   const mediaGenre = mediaDetails.genres?.map(item => (
-    <span className={`text_preset_5  text_preset_5--bigger  text_white`} key={item.id}>{item.name}</span>
+    <span
+      className={`text_preset_5  text_preset_5--bigger  text_white`}
+      key={item.id}
+    >
+      {item.name}
+    </span>
   ));
   const mediaParagraph = mediaDetails.overview;
-  const mediaYear = formatYear(
-    mediaDetails.release_date || mediaDetails.first_air_date,
-  ) || 'TBA';
-  const mediaSeason = formatRuntime(mediaDetails.runtime) ||
+  const mediaYear =
+    formatYear(mediaDetails.release_date || mediaDetails.first_air_date) ||
+    'TBA';
+  const mediaSeason =
+    formatRuntime(mediaDetails.runtime) ||
     mediaDetails.number_of_seasons +
-    `${mediaDetails.number_of_seasons === 1 ? ' season' : ' seasons'}`;
+      `${mediaDetails.number_of_seasons === 1 ? ' season' : ' seasons'}`;
 
   return (
     <>
-      <h1 className='hidden' aria-label='Detail page'>Detail page</h1>
+      <h1 className='hidden' aria-label='Detail page'>
+        Detail page
+      </h1>
       <section className='section_layout'>
         <Player search={key} item={mediaDetails} />
         <div className={styles.media__body}>
-          <h2 className={`${styles.media__title}  text_preset_1  text_white`}>{mediaTitle}</h2>
+          <h2 className={`${styles.media__title}  text_preset_1  text_white`}>
+            {mediaTitle}
+          </h2>
           <div className={styles.media__genre}>{mediaGenre}</div>
           <div className={styles.media__info}>
             <div className={styles.media__detail}>
-              <span className={`separator  ${'separator--bigger'}  text_preset_5  text_preset_5--bigger  text_white`}>{mediaYear}</span>
-              <span className={`separator  ${'separator--bigger'}  text_preset_5  text_preset_5--bigger  text_white`}>{mediaSeason}</span>
+              <span
+                className={`separator  ${'separator--bigger'}  text_preset_5  text_preset_5--bigger  text_white`}
+              >
+                {mediaYear}
+              </span>
+              <span
+                className={`separator  ${'separator--bigger'}  text_preset_5  text_preset_5--bigger  text_white`}
+              >
+                {mediaSeason}
+              </span>
               <ProgressCircle array={mediaDetails} />
             </div>
             <BookmarkItem id={id} type={type} />
           </div>
-          <p className={`${styles.media__overview}  text_preset_3--light  text_white`} data-testid='details paragraph'>{mediaParagraph}</p>
+          <p
+            className={`${styles.media__overview}  text_preset_3--light  text_white`}
+            data-testid='details paragraph'
+          >
+            {mediaParagraph}
+          </p>
         </div>
       </section>
     </>

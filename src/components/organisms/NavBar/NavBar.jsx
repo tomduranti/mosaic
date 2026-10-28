@@ -9,7 +9,6 @@ import styles from './_NavBar.module.scss';
 //functions
 import { paths } from './NavBar.js';
 
-
 export default function NavBar() {
   const links = paths.map(obj => (
     <li key={obj.to}>

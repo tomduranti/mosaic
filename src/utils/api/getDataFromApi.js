@@ -1,7 +1,6 @@
 import { options } from './options.js';
 
 export async function getDataFromApi(category, input, type, id) {
-
   if (!category) return;
 
   let url;
@@ -55,7 +54,7 @@ export async function getDataFromApi(category, input, type, id) {
       throw new Error(`Response status: ${response.status}`);
     }
     const result = await response.json();
-    const data = await result.results ?? result;
+    const data = (await result.results) ?? result;
     return data;
   } catch (error) {
     console.error(error.message);

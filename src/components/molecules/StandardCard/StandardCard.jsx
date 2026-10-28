@@ -13,8 +13,15 @@ import styles from '../_Card.module.scss';
 //functions
 import { getPosterUrl } from '@utils/index.js';
 
-
-export default function StandardCard({ id, title, posterPath, releaseDate, avgRating, mediaType, video }) {
+export default function StandardCard({
+  id,
+  title,
+  posterPath,
+  releaseDate,
+  avgRating,
+  mediaType,
+  video,
+}) {
   const poster = getPosterUrl(posterPath);
   const isMovie = mediaType === 'movie' || video !== undefined;
   const type = isMovie ? 'movie' : 'tv';
@@ -34,9 +41,21 @@ export default function StandardCard({ id, title, posterPath, releaseDate, avgRa
         <BookmarkItem className={styles.card__button} id={id} type={type} />
       </div>
 
-      <div className={`${styles.card__info} ${stylesStandardCard.text_outside}`}>
-        <MediaCardInfo releaseDate={releaseDate} isMovie={isMovie} avgRating={avgRating} />
-        <h3 className='text_preset_3 text_white text_capitalize' aria-hidden='true' data-testid='card title'>{title}</h3>
+      <div
+        className={`${styles.card__info} ${stylesStandardCard.text_outside}`}
+      >
+        <MediaCardInfo
+          releaseDate={releaseDate}
+          isMovie={isMovie}
+          avgRating={avgRating}
+        />
+        <h3
+          className='text_preset_3 text_white text_capitalize'
+          aria-hidden='true'
+          data-testid='card title'
+        >
+          {title}
+        </h3>
       </div>
     </article>
   );

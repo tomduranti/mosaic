@@ -1,4 +1,4 @@
 export function getItemFromLocalStorage() {
-    const localStr = localStorage.getItem('storedId');
-    return JSON.parse(localStr);
+  const localStr = localStorage.getItem('storedId');
+  return JSON.parse(localStr);
 }
