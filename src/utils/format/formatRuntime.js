@@ -1,5 +1,6 @@
 export function formatRuntime(runtime) {
   if (!runtime) return;
+  if (!Number.isFinite(runtime)) return;
 
   if (runtime < 60) {
     return `${runtime}m`;

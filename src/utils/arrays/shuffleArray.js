@@ -1,12 +1,14 @@
-export function shuffleArray(array) {
-  let currentIndex = array.length;
+export function shuffleArray(arr) {
+  if (!Array.isArray(arr)) return;
+
+  let currentIndex = arr.length;
   while (currentIndex !== 0) {
     let randomIndex = Math.floor(Math.random() * currentIndex);
     currentIndex--;
 
-    let temporaryValue = array[currentIndex];
-    array[currentIndex] = array[randomIndex];
-    array[randomIndex] = temporaryValue;
+    let temporaryValue = arr[currentIndex];
+    arr[currentIndex] = arr[randomIndex];
+    arr[randomIndex] = temporaryValue;
   }
-  return array;
+  return arr;
 }

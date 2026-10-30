@@ -15,3 +15,7 @@ it('Should return false if the object does not contain "movie" nor video has val
   let objectTest = { media_type: 'somestring', video: undefined };
   expect(isMovie(objectTest)).toBe(false);
 });
+
+it.each(['', 0, true, [], NaN, undefined, null, Infinity, -Infinity])('Should return undefined if input is %s', expected => {
+  expect(isMovie(expected)).toBeUndefined();
+});
