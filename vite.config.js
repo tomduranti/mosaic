@@ -35,11 +35,13 @@ export default defineConfig({
       '@base': path.resolve(import.meta.dirname, 'src/scss/base'),
       '@abstract': path.resolve(import.meta.dirname, 'src/scss/abstract'),
       '@utils': path.resolve(import.meta.dirname, 'src/utils'),
-      '@hooks': path.resolve(import.meta.dirname, 'src/hooks'),
+      '@testutils': path.resolve(import.meta.dirname, 'tests/utils'),
     },
   },
   test: {
-    setupFiles: ['vitest-localstorage-mock'],
-    include: ['tests/unit/*.{test,spec}.js'],
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: ['tests/setup.js'],
+    include: ['tests/{unit,ui}/**/*.{test,spec}.{js,jsx}'],
   },
 });
