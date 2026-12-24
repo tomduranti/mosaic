@@ -31,20 +31,20 @@ export default function App() {
           <NavBar />
           <Routes>
             <Route path='/' element={<Navigate to='/home' replace />} />
-            <Route path='home' element={<Home />} >
+            <Route path='home' element={<Home />}>
               <Route index element={<HomePopular />} />
               <Route path='search' element={<HomeSearch />} />
             </Route>
-            <Route path='movie' element={<Movies />} >
+            <Route path='movie' element={<Movies />}>
               <Route index element={<MoviesPopular />} />
               <Route path='search' element={<MoviesSearch />} />
             </Route>
-            <Route path='tv' element={<TvSeries />} >
+            <Route path='tv' element={<TvSeries />}>
               <Route index element={<TvSeriesPopular />} />
               <Route path='search' element={<TvSeriesSearch />} />
             </Route>
             <Route path=':type/:id' element={<Details />} />
-            <Route path='bookmark' element={<BookmarkMedia />} >
+            <Route path='bookmark' element={<BookmarkMedia />}>
               <Route index element={<BookmarkMediaDisplay />} />
             </Route>
           </Routes>
@@ -52,5 +52,5 @@ export default function App() {
       </main>
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
-  )
+  );
 }

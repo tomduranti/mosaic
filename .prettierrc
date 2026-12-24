@@ -1,0 +1,13 @@
+{
+    "semi": true,
+    "trailingComma": "all",
+    "singleQuote": true,
+    "jsxSingleQuote": true,
+    "printWidth": 80,
+    "tabWidth": 2,
+    "useTabs": false,
+    "objectWrap": "collapse",
+    "arrowParens": "avoid",
+    "endOfLine": "auto"
+  }
+  

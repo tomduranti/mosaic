@@ -6,8 +6,8 @@ import logo from '@assets/logo/logo.svg';
 
 export default function Logo() {
   return (
-      <a href={`${import.meta.env.BASE_URL}home`} className={styles.logo}>
-        <img className={styles.navbar__logo} src={logo} alt='logo' />
-      </a>
-    );
+    <a href={`${import.meta.env.BASE_URL}home`} className={styles.logo}>
+      <img className={styles.navbar__logo} src={logo} alt='logo' />
+    </a>
+  );
 }

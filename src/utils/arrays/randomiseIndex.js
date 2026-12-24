@@ -1,3 +1,4 @@
 export function randomiseIndex(arr) {
-    return Math.floor(Math.random() * arr.length);
+  if (!Array.isArray(arr)) return;
+  return Math.floor(Math.random() * arr.length);
 }

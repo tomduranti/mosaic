@@ -6,7 +6,6 @@ import { CircularProgressbar, buildStyles } from 'react-circular-progressbar';
 import styles from './_ProgressCircle.module.scss';
 import 'react-circular-progressbar/dist/styles.css';
 
-
 function ProgressProvider({ valueStart, valueEnd, children }) {
   const [value, setValue] = useState(valueStart);
 
@@ -18,7 +17,6 @@ function ProgressProvider({ valueStart, valueEnd, children }) {
 }
 
 export default function ProgressCircle({ array }) {
-
   const averageVoteColor = () => {
     if (array.length === 0) return;
     const averageVoteNumeric = +array.vote_average?.toPrecision(2) * 10;
@@ -32,7 +30,7 @@ export default function ProgressCircle({ array }) {
       valueStart={0}
       valueEnd={array.vote_average?.toPrecision(2) * 10}
     >
-      {(value) => (
+      {value => (
         <CircularProgressbar
           className={`${styles.progress_circle}  text_preset_5  text_preset_5--bigger`}
           value={value}
@@ -47,5 +45,5 @@ export default function ProgressCircle({ array }) {
         />
       )}
     </ProgressProvider>
-  )
+  );
 }

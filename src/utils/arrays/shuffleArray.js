@@ -1,13 +1,14 @@
-export function shuffleArray(array) {
-    let currentIndex = array.length;
-    while (currentIndex !== 0) {
+export function shuffleArray(arr) {
+  if (!Array.isArray(arr)) return;
 
-        let randomIndex = Math.floor(Math.random() * currentIndex);
-        currentIndex--;
+  let currentIndex = arr.length;
+  while (currentIndex !== 0) {
+    let randomIndex = Math.floor(Math.random() * currentIndex);
+    currentIndex--;
 
-        let temporaryValue = array[currentIndex];
-        array[currentIndex] = array[randomIndex];
-        array[randomIndex] = temporaryValue;
-    }
-    return array;
+    let temporaryValue = arr[currentIndex];
+    arr[currentIndex] = arr[randomIndex];
+    arr[randomIndex] = temporaryValue;
+  }
+  return arr;
 }

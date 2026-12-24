@@ -28,3 +28,10 @@ storybook-static
 
 # .env variables
 .env
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

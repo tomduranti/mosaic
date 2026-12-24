@@ -1,17 +1,17 @@
 export function formatRuntime(runtime) {
+  if (!runtime) return;
+  if (!Number.isFinite(runtime)) return;
 
-    if (!runtime) return;
+  if (runtime < 60) {
+    return `${runtime}m`;
+  }
 
-    if (runtime < 60) {
-        return `${runtime}m`;
-    }
+  const remainder = runtime % 60;
+  const hours = (runtime - remainder) / 60;
 
-    const remainder = runtime % 60;
-    const hours = (runtime - remainder) / 60;
+  if (remainder === 0) {
+    return `${hours}h`;
+  }
 
-    if (remainder === 0) {
-        return `${hours}h`;
-    } 
-    
-    return `${hours}h ${remainder}m`;
+  return `${hours}h ${remainder}m`;
 }
