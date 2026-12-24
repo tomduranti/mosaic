@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
-import { mockApi } from '../shared/shared.js';
+import { mockApi, mockMovie } from '../shared/shared.js';
 
 test.describe('Search results', () => {
   test.beforeEach(async ({ page }) => {
-    await mockApi(page);
+    await mockApi(page, [mockMovie]);
     await page.goto('http://localhost:5173/mosaic/movie');
   });
 

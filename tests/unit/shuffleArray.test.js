@@ -16,6 +16,9 @@ it('Should return an empty array if input is an empty array', () => {
   expect(shuffleArray([])).toStrictEqual([]);
 });
 
-it.each(['', {}, 0, 1, true, false, NaN, null, Infinity, -Infinity])('Should return undefined if input is not an array', expected => {
-  expect(shuffleArray(expected)).toBeUndefined();
-});
+it.each(['', {}, 0, 1, true, false, NaN, null, Infinity, -Infinity])(
+  'Should return undefined if input is not an array',
+  expected => {
+    expect(shuffleArray(expected)).toBeUndefined();
+  },
+);

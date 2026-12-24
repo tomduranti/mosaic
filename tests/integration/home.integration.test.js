@@ -4,11 +4,13 @@ import {
   searchbar,
   getGridAndCard,
   mockApi,
+  mockMovie,
+  mockTvShow,
 } from '../shared/shared.js';
 
 test.describe('Home page', () => {
   test.beforeEach(async ({ page }) => {
-    await mockApi(page);
+    await mockApi(page, [mockMovie, mockTvShow]);
     page.on('pageerror', e => console.log(e.stack));
     await page.goto('/');
   });

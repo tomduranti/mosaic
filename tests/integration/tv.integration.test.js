@@ -4,11 +4,12 @@ import {
   searchbar,
   getGridAndCard,
   mockApi,
+  mockTvShow,
 } from '../shared/shared.js';
 
 test.describe('Tv page', () => {
   test.beforeEach(async ({ page }) => {
-    await mockApi(page);
+    await mockApi(page, [mockTvShow]);
     await page.goto('http://localhost:5173/mosaic/tv');
   });
 

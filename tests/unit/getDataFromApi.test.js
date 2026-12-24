@@ -10,14 +10,12 @@ describe('getDataFromApi', () => {
 
   it('Should fetch data successfully', async () => {
     const mockResults = { id: 123, title: 'Super cool movie' };
-    fetch.mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: () => mockResults
-    });
+    fetch.mockResolvedValue({ ok: true, status: 200, json: () => mockResults });
     const data = await getDataFromApi('trending_movies');
     expect(fetch).toHaveBeenCalledTimes(1);
-    expect(fetch.mock.calls[0][0].href).toBe('https://api.themoviedb.org/3/trending/movie/day');
+    expect(fetch.mock.calls[0][0].href).toBe(
+      'https://api.themoviedb.org/3/trending/movie/day',
+    );
     expect(data).toEqual(mockResults);
   });
 

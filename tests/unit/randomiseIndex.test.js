@@ -26,6 +26,9 @@ it('Should return 0 when arr.length is 0', () => {
   expect(randomiseIndex([])).toBe(0);
 });
 
-it.each(['', true, false, 0, NaN, Infinity, -Infinity, undefined, null])('Should return undefined when input is not an array', expected => {
-  expect(randomiseIndex(expected)).toBeUndefined();
-});
+it.each(['', true, false, 0, NaN, Infinity, -Infinity, undefined, null])(
+  'Should return undefined when input is not an array',
+  expected => {
+    expect(randomiseIndex(expected)).toBeUndefined();
+  },
+);

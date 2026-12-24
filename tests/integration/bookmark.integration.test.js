@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { navbar, mockObjFromApi } from '../shared/shared.js';
+import { navbar, mockMovie, mockTvShow } from '../shared/shared.js';
 
 test.describe('Bookmark page', () => {
   test.describe('full bookmark', () => {
@@ -23,11 +23,11 @@ test.describe('Bookmark page', () => {
 
     test('should see full bookmark', async ({ page }) => {
       await page.route('**/api.themoviedb.org/3/movie/969681*', route =>
-        route.fulfill({ json: mockObjFromApi[0] }),
+        route.fulfill({ json: mockMovie }),
       );
 
       await page.route('**/api.themoviedb.org/3/tv/83631*', route =>
-        route.fulfill({ json: mockObjFromApi[1] }),
+        route.fulfill({ json: mockTvShow }),
       );
       await expect(page.getByText('Bookmarked movies')).toBeVisible();
       await expect(page.getByText('Bookmarked TV series')).toBeVisible();
