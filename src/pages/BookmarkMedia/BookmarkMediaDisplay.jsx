@@ -11,7 +11,7 @@ import {
 } from '@utils/index.js';
 
 export default function BookmarkMediaDisplay() {
-  const localStorageArray = getItemFromLocalStorage();
+  const localStorageArray = getItemFromLocalStorage() ?? [];
 
   const data = useQueries({
     queries: localStorageArray.map(obj => ({
